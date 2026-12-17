@@ -1064,7 +1064,7 @@ wheels = [
 ]
 
 [[package]]
-name = "quarry-rag-1"
+name = "quarry-rag"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

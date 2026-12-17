@@ -22,8 +22,8 @@ class Hit:
     sparse_rank: int | None
     dense_score: float | None
     sparse_score: float | None
-    sparse_score: float | None
     rerank_score: float | None = None
+
 
 class Retriever(Protocol):
     async def search(
