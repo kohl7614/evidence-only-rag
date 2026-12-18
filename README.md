@@ -375,11 +375,11 @@ uv run alembic downgrade -1      # 回退一步
 uv run pytest tests/ -v
 ```
 
-三组测试，一共 28 条：
+三组测试，一共 31 条：
 
 | 目录 | 内容 | 要不要连库 |
 |---|---|---|
-| `tests/unit/` | 事实层遮蔽、评测指标、接口契约与客户端重试 | 否 |
+| `tests/unit/` | 事实层遮蔽、评测指标、接口契约、客户端重试与 request_id 校验 | 否 |
 | `tests/contract/` | 任何 `Retriever` 实现都要满足的行为 | 否 |
 | `tests/redlines/` | 11 条权限与行为红线 | 是 |
 
@@ -415,9 +415,11 @@ uv run python -m quarry.scripts.render_report --base baseline --new full
 ```powershell
 docker compose --profile api build api
 docker compose --profile api run --rm api uv run --no-sync alembic upgrade head
-docker compose --profile api up -d api
+docker compose --profile api up -d api worker
 docker compose ps
 ```
+
+`api` 和 `worker` 共享 `./corpus:/app/corpus`：上传接口写文件，worker 从同一个目录解析并写入索引；只起 `api` 的话，文档会停在 `pending`。
 
 部署前先复制 `.env` 为 `.env.docker`，把地址改成 compose 的服务名、端口改成容器内部端口：
 
@@ -430,7 +432,7 @@ REDIS_PORT=6379
 
 **迁移不要放进容器的启动命令里**，多个实例同时启动会一起去跑。单独执行一次即可。
 
-上线前的几项检查：迁移到最新、`.env` 里没有占位值、`APP_ENV=production`、每个上游一把独立 key 且集合白名单最小化、`/healthz` 返回 200、28 条测试全绿、回归闸门跑过一次、查询日志定了保留期、做过一次备份。
+上线前的几项检查：迁移到最新、`.env` 里没有占位值、`APP_ENV=production`、每个上游一把独立 key 且集合白名单最小化、`/healthz` 返回 200、31 条测试全绿、回归闸门跑过一次、查询日志定了保留期、做过一次备份。
 
 ---
 

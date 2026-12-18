@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from uuid import uuid4
 
 import redis.asyncio as aioredis
 from fastapi import FastAPI, HTTPException, Request
@@ -14,6 +13,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from quarry.api.models import code_of, error_payload
+from quarry.api.request_id import normalize_request_id
 from quarry.api.routers import debug, ingest
 from quarry.api.routes import router
 from quarry.infra.db import acquire, close_pool, init_pool
@@ -48,7 +48,7 @@ app.mount("/web", StaticFiles(directory="quarry/web", html=True), name="web")
 @app.middleware("http")
 async def attach_request_id(request: Request, call_next):
     """每个请求一个 ID：响应头、错误体、查询日志里都是它，排查时一串到底。"""
-    request_id = request.headers.get("X-Request-Id") or str(uuid4())
+    request_id = normalize_request_id(request.headers.get("X-Request-Id"))
     request.state.request_id = request_id
     response = await call_next(request)
     response.headers["X-Request-Id"] = request_id

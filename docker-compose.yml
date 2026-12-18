@@ -34,6 +34,8 @@ services:
     env_file: .env.docker
     ports:
       - "8000:8000"
+    volumes:
+      - ./corpus:/app/corpus
     depends_on:
       postgres:
         condition: service_healthy
@@ -44,6 +46,19 @@ services:
       interval: 10s
       timeout: 3s
       retries: 3
+
+  worker:
+    profiles: ["api"]
+    build: .
+    env_file: .env.docker
+    command: ["uv", "run", "--no-sync", "python", "-m", "quarry.ingest.worker"]
+    volumes:
+      - ./corpus:/app/corpus
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
 volumes:
   pgdata:
