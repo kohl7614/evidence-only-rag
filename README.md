@@ -1,6 +1,8 @@
 # quarry-rag
 
-一个开源、可自部署、面向多应用复用的企业级 RAG 检索平台。
+[![CI](https://github.com/kohl7614/quarry-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kohl7614/quarry-rag/actions/workflows/ci.yml)
+
+一个可自部署、面向多应用复用的 RAG 检索平台。
 
 **它不生成答案，只交付证据**。给定一次查询、一个集合和调用方的 API Key，它返回一组经过混合召回、重排和同节去重的证据：每条带着命中原文和能对回原文的字符区间、交给大模型读的上下文、各路分数，以及其中易变数值的核实状态与核实日期；整个响应再附一个"建议拒答"的信号。
 
@@ -470,6 +472,6 @@ REDIS_PORT=6379
 
 ## 许可与语料
 
-代码部分请按仓库根目录的 LICENSE 文件为准。
+本仓库当前未添加 LICENSE 文件，代码部分尚未声明开源许可证（默认保留所有权利）；如需复用，请先联系维护者。
 
 语料不随代码分发：`corpus/` 下的内容由抓取脚本从中文维基导游获取（CC BY-SA，署名和相同方式共享是强制要求，来源链接与许可证记在 `corpus/_manifest/` 里，并随文档写进 `documents.meta`）。企业制度与内部笔记是手写的演示文件。`official/` 下的官方数据是演示值，不是真实票价，使用前请自行核实。
