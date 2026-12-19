@@ -1,13 +1,13 @@
-# quarry-rag
+# Evidence-only RAG
 
-[![CI](https://github.com/kohl7614/quarry-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kohl7614/quarry-rag/actions/workflows/ci.yml)
+[![CI](https://github.com/kohl7614/evidence-only-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kohl7614/evidence-only-rag/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 一个开源、可自部署、面向多应用复用的 RAG 检索平台。
 
 **它不生成答案，只交付证据**。给定一次查询、一个集合和调用方的 API Key，它返回一组经过混合召回、重排和同节去重的证据：每条带着命中原文和能对回原文的字符区间、交给大模型读的上下文、各路分数，以及其中易变数值的核实状态与核实日期；整个响应再附一个"建议拒答"的信号。
 
-上游的"知行旅行助手"拿这些证据去写行程、校验预算；换一个上游应用，平台不用改。
+上游的 Travel Planning Agent拿这些证据去写行程、校验预算；换一个上游应用，平台不用改。
 
 ---
 
@@ -105,8 +105,8 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/kohl7614/quarry-rag.git
-cd quarry-rag
+git clone https://github.com/kohl7614/evidence-only-rag.git
+cd evidence-only-rag
 ```
 
 ### 前置
@@ -320,7 +320,7 @@ prompt_block = render_for_prompt(result)   # 直接放进上游自己的提示�
 ## 项目结构
 
 ```text
-quarry-rag/
+evidence-only-rag/
 ├── docker-compose.yml / Dockerfile / docker/init-db.sql
 ├── pyproject.toml / uv.lock / alembic.ini
 ├── .env.example                 # 复制成 .env 再填 key
